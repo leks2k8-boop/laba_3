@@ -1,13 +1,22 @@
 # depslib dependency file v1.0
-1796404932 source:c:\users\Александр\desktop\c\laba_3\main.c
+1796685789 source:c:\users\Александр\desktop\c\laba_3\main.c
 	<stdio.h>
 	<stdlib.h>
 	"stack.h"
+	"sort.h"
 
-1796404126 source:c:\users\Александр\desktop\c\laba_3\stack.c
+1796686002 source:c:\users\Александр\desktop\c\laba_3\stack.c
 	"stack.h"
 	<stdlib.h>
 	<stdio.h>
 
-1796404006 c:\users\Александр\desktop\c\laba_3\stack.h
+1796685210 c:\users\Александр\desktop\c\laba_3\stack.h
+
+1796685961 source:c:\users\Александр\desktop\c\laba_3\sort.c
+	"stack.h"
+	"sort.h"
+	<stdio.h>
+	<stdlib.h>
+
+1796681967 c:\users\Александр\desktop\c\laba_3\sort.h
 
