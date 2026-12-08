@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "stack.h"
 #include "sort.h"
+#include "time.h"
 
 
 
@@ -27,7 +28,7 @@ int main()
     printf("%d\n",go_to(top,2,4) -> data);
     printf("%d\n",go_to(top,3,4) -> data);
 
-    insertion_sort(top);
+    check_time(top);
 
     printf("%d\n",go_to(top,0,4) -> data);
     printf("%d\n",go_to(top,1,4) -> data);
