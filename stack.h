@@ -13,5 +13,6 @@ int stack_is_empty(my_stack*);
 int stack_length(my_stack*);
 my_stack* go_to(my_stack*, int, int);
 void switch_replace(int, int, my_stack*);
+void stack_reverse(my_stack*);
 
 #endif // STACK

@@ -8,35 +8,29 @@
 
 int main()
 {
+    printf("¬ведите числа, которые нужно отсортировать: ");
+    FILE * fp = fopen("data.txt", "w");
     my_stack* top = NULL;
-    top = stack_push(top,123);
+    top = stack_push(top,8);
     printf("%d\n",stack_top(top));
-    top = stack_push(top,3);
+    top = stack_push(top,6);
+    printf("%d\n",stack_top(top));
+    top = stack_push(top,4);
     printf("%d\n",stack_top(top));
     top = stack_push(top,2);
     printf("%d\n",stack_top(top));
-    top = stack_push(top,8);
-    printf("%d\n",stack_top(top));
-    //top = stack_pop(top);
-    //printf("%d\n",stack_top(top));
-    printf("%d\n",stack_length(top));
 
-    printf("\n\n");
+    my_stack* top_1 = NULL;
+    top_1 = stack_push(top_1,7);
+    printf("%d\n",stack_top(top_1));
+    top_1 = stack_push(top_1,5);
+    printf("%d\n",stack_top(top_1));
+    top_1 = stack_push(top_1,3);
+    printf("%d\n",stack_top(top_1));
+    top_1 = stack_push(top_1,1);
+    printf("%d\n",stack_top(top_1));
 
-    printf("%d\n",go_to(top,0,4) -> data);
-    printf("%d\n",go_to(top,1,4) -> data);
-    printf("%d\n",go_to(top,2,4) -> data);
-    printf("%d\n",go_to(top,3,4) -> data);
-
-    check_time(top);
-
-    printf("%d\n",go_to(top,0,4) -> data);
-    printf("%d\n",go_to(top,1,4) -> data);
-    printf("%d\n",go_to(top,2,4) -> data);
-    printf("%d\n",go_to(top,3,4) -> data);
-
-    while (!stack_is_empty(top)) {
-        top = stack_pop(top);
-    }
+    check_time(top, top_1);
+    fclose(fp);
     return 0;
 }

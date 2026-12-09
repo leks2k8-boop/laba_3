@@ -64,3 +64,23 @@ void switch_replace(int left, int right, my_stack *top) {
     top_down->data = copy_data;
 }
 
+void stack_reverse(my_stack* top) {
+    if (stack_is_empty(top)) {
+        return;
+    }
+
+    my_stack* top_1 = NULL;
+    my_stack* top_2 = top;
+
+    while (!stack_is_empty(top_2)) {
+        top_1 = stack_push(top_1, top_2->data);
+        top_2 = top_2->next;
+    }
+
+    top_2 = top;
+    while (!stack_is_empty(top_1)) {
+        top_2->data = stack_top(top_1);
+        top_1 = stack_pop(top_1);
+        top_2 = top_2->next;
+    }
+}
