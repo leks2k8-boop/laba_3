@@ -2,35 +2,63 @@
 #include <stdlib.h>
 #include "stack.h"
 #include "sort.h"
-#include "time.h"
+#include "other_func.h"
+#include <string.h>
+#include <windows.h>
 
 
 
-int main()
-{
-    printf("Введите числа, которые нужно отсортировать: ");
+int main(int argc, char *argv[]) {
+    SetConsoleOutputCP(1251);
+    SetConsoleCP(1251);
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--file") == 0) {
+            if (i + 1 < argc) {
+                print_from_file();
+                return 0;
+            } else {
+                fprintf(stderr, "Ошибка: после --file не указано имя файла!\n");
+                return 1;
+            }
+        }
+    }
+    int b = 1, int_choice;
     FILE * fp = fopen("data.txt", "w");
-    my_stack* top = NULL;
-    top = stack_push(top,8);
-    printf("%d\n",stack_top(top));
-    top = stack_push(top,6);
-    printf("%d\n",stack_top(top));
-    top = stack_push(top,4);
-    printf("%d\n",stack_top(top));
-    top = stack_push(top,2);
-    printf("%d\n",stack_top(top));
-
-    my_stack* top_1 = NULL;
-    top_1 = stack_push(top_1,7);
-    printf("%d\n",stack_top(top_1));
-    top_1 = stack_push(top_1,5);
-    printf("%d\n",stack_top(top_1));
-    top_1 = stack_push(top_1,3);
-    printf("%d\n",stack_top(top_1));
-    top_1 = stack_push(top_1,1);
-    printf("%d\n",stack_top(top_1));
-
-    check_time(top, top_1);
-    fclose(fp);
+    if (fp != NULL) fclose(fp);
+    double choice;
+    while(b) {
+        printf("1) Ввести собственную строку для сортировки\n");
+        printf("2) Протестировать на заготовленных шаблонах\n");
+        printf("0) Выйти\n");
+        if (scanf("%lf",&choice) != 1) {
+            scanf("%*[^\n]");
+            fprintf(stderr, "Неправильный ввод, попробуйте снова\n\n");
+            continue;
+        }
+        else {
+            int_choice = check_correct(choice);
+            switch(int_choice) {
+                case 1:
+                    printf("Введите числа, которые нужно отсортировать: ");
+                    my_stack* top_1 = NULL, *top_2 = NULL, *top_3 = NULL;
+                    read_input(&top_1, &top_2, &top_3);
+                    if (top_1 == NULL) {
+                        fprintf(stderr, "Вы ввели пустой массив, попробуйте снова\n\n");
+                        continue;
+                    }
+                    check_time(top_1, top_2,top_3);
+                    break;
+                case 2:
+                    break;
+                case 0:
+                    printf("Пока-пока");
+                    b = 0;
+                    break;
+                default:
+                    fprintf(stderr, "Неправильный ввод, попробуйте снова\n\n");
+                    break;
+            }
+        }
+    }
     return 0;
 }
