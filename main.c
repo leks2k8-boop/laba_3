@@ -9,6 +9,7 @@
 
 
 int main(int argc, char *argv[]) {
+
     SetConsoleOutputCP(1251);
     SetConsoleCP(1251);
     for (int i = 1; i < argc; i++) {
@@ -46,9 +47,10 @@ int main(int argc, char *argv[]) {
                         fprintf(stderr, "Вы ввели пустой массив, попробуйте снова\n\n");
                         continue;
                     }
-                    check_time(top_1, top_2,top_3);
+                    check_time(top_1, top_2,top_3,0);
                     break;
                 case 2:
+                    run_all_tests();
                     break;
                 case 0:
                     printf("Пока-пока");
