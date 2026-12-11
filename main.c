@@ -18,7 +18,7 @@ int main(int argc, char *argv[]) {
                 print_from_file();
                 return 0;
             } else {
-                fprintf(stderr, "Ошибка: после --file не указано имя файла!\n");
+                fprintf(stderr, "ГЋГёГЁГЎГЄГ : ГЇГ®Г±Г«ГҐ --file Г­ГҐ ГіГЄГ Г§Г Г­Г® ГЁГ¬Гї ГґГ Г©Г«Г !\n");
                 return 1;
             }
         }
@@ -28,36 +28,37 @@ int main(int argc, char *argv[]) {
     if (fp != NULL) fclose(fp);
     double choice;
     while(b) {
-        printf("1) Ввести собственную строку для сортировки\n");
-        printf("2) Протестировать на заготовленных шаблонах\n");
-        printf("0) Выйти\n");
+        printf("1) Г‚ГўГҐГ±ГІГЁ Г±Г®ГЎГ±ГІГўГҐГ­Г­ГіГѕ Г±ГІГ°Г®ГЄГі Г¤Г«Гї Г±Г®Г°ГІГЁГ°Г®ГўГЄГЁ\n");
+        printf("2) ГЏГ°Г®ГІГҐГ±ГІГЁГ°Г®ГўГ ГІГј Г­Г  Г§Г ГЈГ®ГІГ®ГўГ«ГҐГ­Г­Г»Гµ ГёГ ГЎГ«Г®Г­Г Гµ\n");
+        printf("0) Г‚Г»Г©ГІГЁ\n");
         if (scanf("%lf",&choice) != 1) {
             scanf("%*[^\n]");
-            fprintf(stderr, "Неправильный ввод, попробуйте снова\n\n");
+            fprintf(stderr, "ГЌГҐГЇГ°Г ГўГЁГ«ГјГ­Г»Г© ГўГўГ®Г¤, ГЇГ®ГЇГ°Г®ГЎГіГ©ГІГҐ Г±Г­Г®ГўГ \n\n");
             continue;
         }
         else {
             int_choice = check_correct(choice);
             switch(int_choice) {
                 case 1:
-                    printf("Введите числа, которые нужно отсортировать: ");
+                    printf("Г‚ГўГҐГ¤ГЁГІГҐ Г·ГЁГ±Г«Г , ГЄГ®ГІГ®Г°Г»ГҐ Г­ГіГ¦Г­Г® Г®ГІГ±Г®Г°ГІГЁГ°Г®ГўГ ГІГј: ");
                     my_stack* top_1 = NULL, *top_2 = NULL, *top_3 = NULL;
                     read_input(&top_1, &top_2, &top_3);
                     if (top_1 == NULL) {
-                        fprintf(stderr, "Вы ввели пустой массив, попробуйте снова\n\n");
+                        fprintf(stderr, "Г‚Г» ГўГўГҐГ«ГЁ ГЇГіГ±ГІГ®Г© Г¬Г Г±Г±ГЁГў, ГЇГ®ГЇГ°Г®ГЎГіГ©ГІГҐ Г±Г­Г®ГўГ \n\n");
                         continue;
                     }
                     check_time(top_1, top_2,top_3,0);
                     break;
                 case 2:
                     run_all_tests();
+                    system("py plot_results.py");
                     break;
                 case 0:
-                    printf("Пока-пока");
+                    printf("ГЏГ®ГЄГ -ГЇГ®ГЄГ ");
                     b = 0;
                     break;
                 default:
-                    fprintf(stderr, "Неправильный ввод, попробуйте снова\n\n");
+                    fprintf(stderr, "ГЌГҐГЇГ°Г ГўГЁГ«ГјГ­Г»Г© ГўГўГ®Г¤, ГЇГ®ГЇГ°Г®ГЎГіГ©ГІГҐ Г±Г­Г®ГўГ \n\n");
                     break;
             }
         }
