@@ -122,7 +122,6 @@ void check_time(my_stack* top_1, my_stack* top_2, my_stack* top_3, int n) {
         double sum_1 = 0.0, sum_2 = 0.0;
 
         for (int k = 0; k < 5; k++) {
-            // Восстанавливаем исходные стеки из top_3 перед каждым замером (кроме первого)
             if (k > 0) {
                 while (!stack_is_empty(top_1)) top_1 = stack_pop(top_1);
                 while (!stack_is_empty(top_2)) top_2 = stack_pop(top_2);
