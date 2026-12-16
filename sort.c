@@ -1,79 +1,83 @@
-    #include "stack.h"
-    #include "sort.h"
-    #include <stdio.h>
-    #include <stdlib.h>
+#include "stack.h"
+#include "sort.h"
+#include <stdio.h>
+#include <stdlib.h>
 
-    void insertion_sort(my_stack* top) {
-        int len, data, data_new, left, j;
-        my_stack *place, *next, *next_new;
+void insertion_sort(my_stack** top) {
+    int data, data_new;
+    my_stack *place = NULL, *next = NULL, *next_new = NULL;
 
-        len = stack_length(top);
-        if (len < 2) return;
+    if (stack_is_empty(*top)) return;
 
-        for (int i = 1; i < len; i++) {
-            left = i;
-            place = go_to(top, i, len);
-            next = place->next;
-            data = place->data;
+    while (!stack_is_empty(*top)) {
+        data = stack_top(*top);
+        *top = stack_pop(*top);
 
-            next_new = next;
-            j = i;
-
-            while (next_new != NULL) {
-                data_new = next_new->data;
-                if (data_new > data) {
-                    j--;
-                    left = j;
-                    next_new = next_new->next;
-                } else {
-                    break;
-                }
+        while (!stack_is_empty(place)) {
+            data_new = stack_top(place);
+            if (data_new > data) {
+                next = stack_push(next, data_new);
+                place = stack_pop(place);
+            } else {
+                break;
             }
+        }
 
-            switch_replace(left, i, place);
+        place = stack_push(place, data);
+
+        while (!stack_is_empty(next)) {
+            place = stack_push(place, stack_top(next));
+            next = stack_pop(next);
         }
     }
 
-    my_stack* merge_mini(my_stack* top_1, my_stack* top_2) {
-        my_stack* top = NULL;
-        while (top_1 != NULL || top_2 != NULL) {
-            if (top_2 == NULL) {
-                top = stack_push(top, top_1 -> data);
+    *top = place;
+}
+
+my_stack* merge_mini(my_stack* top_1, my_stack* top_2) {
+    my_stack* top = NULL;
+    while (!stack_is_empty(top_1) || !stack_is_empty(top_2)) {
+        if (stack_is_empty(top_2)) {
+            top = stack_push(top, stack_top(top_1));
+            top_1 = stack_pop(top_1);
+        } else if (stack_is_empty(top_1)) {
+            top = stack_push(top, stack_top(top_2));
+            top_2 = stack_pop(top_2);
+        } else {
+            if (stack_top(top_1) > stack_top(top_2)) {
+                top = stack_push(top, stack_top(top_1));
                 top_1 = stack_pop(top_1);
-            }
-            else if (top_1 == NULL) {
-                top = stack_push(top, top_2 -> data);
+            } else {
+                top = stack_push(top, stack_top(top_2));
                 top_2 = stack_pop(top_2);
             }
-            else {
-                if (top_1 -> data > top_2 -> data) {
-                    top = stack_push(top, top_1 -> data);
-                    top_1 = stack_pop(top_1);
-                }
-                else {
-                    top = stack_push(top, top_2 -> data);
-                    top_2 = stack_pop(top_2);
-                }
-            }
         }
-        stack_reverse(top);
+    }
+    stack_reverse(&top);
+    return top;
+}
+
+my_stack* merge_sort(my_stack* top) {
+    my_stack *top_1 = NULL, *top_2 = NULL, *top_3 = NULL;
+    if (stack_is_empty(top)) {
         return top;
     }
 
-    my_stack* merge_sort(my_stack* top) {
-        int len = stack_length(top);
-        my_stack *top_1 , *top_2, *top_3;
-        if (len <= 1) {
-            return top;
+    int toggle = 0;
+    while (!stack_is_empty(top)) {
+        if (toggle == 0) {
+            top_1 = stack_push(top_1, stack_top(top));
+            toggle = 1;
+        } else {
+            top_2 = stack_push(top_2, stack_top(top));
+            toggle = 0;
         }
-        else {
-            top_3 = go_to(top, len/2, len);
-            top_1 = top_3 -> next;
-            top_3 -> next = NULL;
-            top_2 = top;
-            return merge_mini(merge_sort(top_1),merge_sort(top_2));
-        }
-
-
-
+        top = stack_pop(top);
     }
+
+    if (stack_is_empty(top_2)) {
+        return top_1;
+    }
+
+    return merge_mini(merge_sort(top_1), merge_sort(top_2));
+}

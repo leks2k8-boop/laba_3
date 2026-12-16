@@ -22,7 +22,7 @@ void read_input(my_stack** top_1, my_stack** top_2, my_stack** top_3) {
                 }
                 else {
                     c = '\n';
-                    printf("вы ввели слишком большое число");
+                    printf("РІС‹ РІРІРµР»Рё СЃР»РёС€РєРѕРј Р±РѕР»СЊС€РѕРµ С‡РёСЃР»Рѕ");
 
                 }
             }
@@ -43,34 +43,40 @@ void read_input(my_stack** top_1, my_stack** top_2, my_stack** top_3) {
     }
 }
 
-void check_time(my_stack* top_1, my_stack* top_2, my_stack* top_3,int n) {
-        LARGE_INTEGER start_time_1, end_time_1, frequency_1, start_time_2, end_time_2, frequency_2;
-        double elapsed_ms;
-        FILE * fp = fopen("data.txt", "a");
-        if (fp == NULL) {
-            fprintf(stderr,"Ошибка открытия файла!\n");
-            return;
-        }
-        FILE * fp_2 = fopen("data_2.txt", "w");
-        if (fp_2 == NULL) {
-            fprintf(stderr,"Ошибка открытия файла!\n");
-            return;
-        }
-        FILE * fp_3 = fopen("result.txt", "a");
-        if (fp_3 == NULL) {
-            fprintf(stderr,"Ошибка открытия файла!\n");
-            return;
-        }
+void check_time(my_stack* top_1, my_stack* top_2, my_stack* top_3, int n) {
+    LARGE_INTEGER start_time_1, end_time_1, frequency_1, start_time_2, end_time_2, frequency_2;
+    double elapsed_ms;
 
+    FILE * fp = fopen("data.txt", "a");
+    if (fp == NULL) {
+        fprintf(stderr, "РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р°!\n");
+        return;
+    }
+    FILE * fp_2 = fopen("data_2.txt", "w");
+    if (fp_2 == NULL) {
+        fprintf(stderr, "РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р°!\n");
+        fclose(fp);
+        return;
+    }
+    FILE * fp_3 = fopen("result.txt", "a");
+    if (fp_3 == NULL) {
+        fprintf(stderr, "РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р°!\n");
+        fclose(fp);
+        fclose(fp_2);
+        return;
+    }
+
+    if (n != 2) {
         QueryPerformanceFrequency(&frequency_1);
         QueryPerformanceCounter(&start_time_1);
 
-        insertion_sort(top_1);
+        insertion_sort(&top_1);
+
         QueryPerformanceCounter(&end_time_1);
-        elapsed_ms = (double)(end_time_1.QuadPart - start_time_1.QuadPart)/ frequency_1.QuadPart;
-        printf("Время выполнения: %.7f секунд\n", elapsed_ms);
+        elapsed_ms = (double)(end_time_1.QuadPart - start_time_1.QuadPart) / frequency_1.QuadPart;
+        printf("Р’СЂРµРјСЏ РІС‹РїРѕР»РЅРµРЅРёСЏ: %.7f СЃРµРєСѓРЅРґ\n", elapsed_ms);
         if (n == 1) {
-            fprintf(fp_3,"%.7f ", elapsed_ms);
+            fprintf(fp_3, "%.7f ", elapsed_ms);
         }
 
         QueryPerformanceFrequency(&frequency_2);
@@ -78,15 +84,15 @@ void check_time(my_stack* top_1, my_stack* top_2, my_stack* top_3,int n) {
 
         top_2 = merge_sort(top_2);
         QueryPerformanceCounter(&end_time_2);
-        elapsed_ms = (double)(end_time_2.QuadPart - start_time_2.QuadPart)/ frequency_2.QuadPart;
-        printf("Время выполнения: %.7f секунд\n", elapsed_ms);
+        elapsed_ms = (double)(end_time_2.QuadPart - start_time_2.QuadPart) / frequency_2.QuadPart;
+        printf("Р’СЂРµРјСЏ РІС‹РїРѕР»РЅРµРЅРёСЏ: %.7f СЃРµРєСѓРЅРґ\n", elapsed_ms);
         if (n == 1) {
-            fprintf(fp_3,"%.7f\n", elapsed_ms);
+            fprintf(fp_3, "%.7f\n", elapsed_ms);
         }
 
-        stack_reverse(top_1);
-        stack_reverse(top_2);
-        stack_reverse(top_3);
+        stack_reverse(&top_1);
+        stack_reverse(&top_2);
+        stack_reverse(&top_3);
 
         fprintf(fp, "Input data:\n");
         while (!stack_is_empty(top_3)) {
@@ -94,8 +100,8 @@ void check_time(my_stack* top_1, my_stack* top_2, my_stack* top_3,int n) {
             fprintf(fp_2, "%d ", stack_top(top_3));
             top_3 = stack_pop(top_3);
         }
-        fprintf(fp,"\n\n");
-        fprintf(fp_2,"\n");
+        fprintf(fp, "\n\n");
+        fprintf(fp_2, "\n");
 
         fprintf(fp, "Insertion sort:\n");
         while (!stack_is_empty(top_1)) {
@@ -103,15 +109,93 @@ void check_time(my_stack* top_1, my_stack* top_2, my_stack* top_3,int n) {
             fprintf(fp_2, "%d ", stack_top(top_1));
             top_1 = stack_pop(top_1);
         }
-        fprintf(fp,"\n");
-        fprintf(fp_2,"\n");
+        fprintf(fp, "\n");
+        fprintf(fp_2, "\n");
 
         fprintf(fp, "\nMerge sort:\n");
         while (!stack_is_empty(top_2)) {
             fprintf(fp, "%d ", stack_top(top_2));
             top_2 = stack_pop(top_2);
         }
-    fprintf(fp,"\n\n");
+    }
+    else {
+        double sum_1 = 0.0, sum_2 = 0.0;
+
+        for (int k = 0; k < 5; k++) {
+            // Р’РѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј РёСЃС…РѕРґРЅС‹Рµ СЃС‚РµРєРё РёР· top_3 РїРµСЂРµРґ РєР°Р¶РґС‹Рј Р·Р°РјРµСЂРѕРј (РєСЂРѕРјРµ РїРµСЂРІРѕРіРѕ)
+            if (k > 0) {
+                while (!stack_is_empty(top_1)) top_1 = stack_pop(top_1);
+                while (!stack_is_empty(top_2)) top_2 = stack_pop(top_2);
+
+                my_stack* temp = NULL;
+                while (!stack_is_empty(top_3)) {
+                    int val = stack_top(top_3);
+                    temp = stack_push(temp, val);
+                    top_3 = stack_pop(top_3);
+                }
+                while (!stack_is_empty(temp)) {
+                    int val = stack_top(temp);
+                    top_1 = stack_push(top_1, val);
+                    top_2 = stack_push(top_2, val);
+                    top_3 = stack_push(top_3, val);
+                    temp = stack_pop(temp);
+                }
+            }
+
+            QueryPerformanceFrequency(&frequency_1);
+            QueryPerformanceCounter(&start_time_1);
+
+            insertion_sort(&top_1);
+
+            QueryPerformanceCounter(&end_time_1);
+            sum_1 += (double)(end_time_1.QuadPart - start_time_1.QuadPart) / frequency_1.QuadPart;
+
+            QueryPerformanceFrequency(&frequency_2);
+            QueryPerformanceCounter(&start_time_2);
+
+            top_2 = merge_sort(top_2);
+            QueryPerformanceCounter(&end_time_2);
+            sum_2 += (double)(end_time_2.QuadPart - start_time_2.QuadPart) / frequency_2.QuadPart;
+        }
+
+        elapsed_ms = sum_1 / 5.0;
+        printf("Р’СЂРµРјСЏ РІС‹РїРѕР»РЅРµРЅРёСЏ (СЃСЂРµРґРЅРµРµ Р·Р° 5): %.7f СЃРµРєСѓРЅРґ\n", elapsed_ms);
+        fprintf(fp_3, "%.7f ", elapsed_ms);
+
+        elapsed_ms = sum_2 / 5.0;
+        printf("Р’СЂРµРјСЏ РІС‹РїРѕР»РЅРµРЅРёСЏ (СЃСЂРµРґРЅРµРµ Р·Р° 5): %.7f СЃРµРєСѓРЅРґ\n", elapsed_ms);
+        fprintf(fp_3, "%.7f\n", elapsed_ms);
+
+        stack_reverse(&top_1);
+        stack_reverse(&top_2);
+        stack_reverse(&top_3);
+
+        fprintf(fp, "Input data:\n");
+        while (!stack_is_empty(top_3)) {
+            fprintf(fp, "%d ", stack_top(top_3));
+            fprintf(fp_2, "%d ", stack_top(top_3));
+            top_3 = stack_pop(top_3);
+        }
+        fprintf(fp, "\n\n");
+        fprintf(fp_2, "\n");
+
+        fprintf(fp, "Insertion sort:\n");
+        while (!stack_is_empty(top_1)) {
+            fprintf(fp, "%d ", stack_top(top_1));
+            fprintf(fp_2, "%d ", stack_top(top_1));
+            top_1 = stack_pop(top_1);
+        }
+        fprintf(fp, "\n");
+        fprintf(fp_2, "\n");
+
+        fprintf(fp, "\nMerge sort:\n");
+        while (!stack_is_empty(top_2)) {
+            fprintf(fp, "%d ", stack_top(top_2));
+            top_2 = stack_pop(top_2);
+        }
+    }
+
+    fprintf(fp, "\n\n");
     fclose(fp);
     fclose(fp_2);
     fclose(fp_3);
@@ -120,7 +204,7 @@ void check_time(my_stack* top_1, my_stack* top_2, my_stack* top_3,int n) {
 void print_from_file() {
     FILE *fp = fopen("data_2.txt", "r");
     if (fp == NULL) {
-        fprintf(stderr,"Ошибка открытия файла!\n");
+        fprintf(stderr,"РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р°!\n");
         return;
     }
 
@@ -158,7 +242,7 @@ int check_scanf(void) {
 void run_all_tests(void) {
     FILE * fp_3 = fopen("result.txt", "w");
     if (fp_3 == NULL) {
-        fprintf(stderr,"Ошибка открытия файла!\n");
+        fprintf(stderr,"РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р°!\n");
         return;
     }
     fclose(fp_3);
@@ -180,24 +264,30 @@ void run_all_tests(void) {
     int size[13] = {7,8,9,100,500,1000,2500,5000,10000,15000,20000,30000,40000};
 
     for (int i = 0; i < 13; i++) {
+        int size_mid;
         FILE *fp = fopen(test_files[i], "r");
         if (fp == NULL) {
-            fprintf(stderr, "Не удалось открыть файл: %s\n", test_files[i]);
+            fprintf(stderr, "РќРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р»: %s\n", test_files[i]);
             continue;
         }
 
-        printf("=== Тест %d (%s) ===\n", i + 1, test_files[i]);
+        printf("=== РўРµСЃС‚ %d (%s) ===\n", i + 1, test_files[i]);
         my_stack *top_1 = NULL, *top_2 = NULL, *top_3 = NULL;
         read_input_file(fp, &top_1, &top_2, &top_3);
         fclose(fp);
 
         if (top_1 != NULL) {
-            check_time(top_1, top_2, top_3,1);
+            if (size[i] > 5000) {
+                check_time(top_1, top_2, top_3,1);
+            }
+            else {
+                check_time(top_1, top_2, top_3,2);
+            }
         }
         printf("\n");
     }
 
-    printf("Тестирование завершено! Все результаты сохранены в data.txt\n");
+    printf("РўРµСЃС‚РёСЂРѕРІР°РЅРёРµ Р·Р°РІРµСЂС€РµРЅРѕ! Р’СЃРµ СЂРµР·СѓР»СЊС‚Р°С‚С‹ СЃРѕС…СЂР°РЅРµРЅС‹ РІ data.txt\n");
 }
 
 
@@ -216,7 +306,7 @@ void read_input_file(FILE *stream, my_stack** top_1, my_stack** top_2, my_stack*
                     a[i++] = (char)c;
                     c = fgetc(stream);
                 } else {
-                    fprintf(stderr, "вы ввели слишком большое число\n");
+                    fprintf(stderr, "РІС‹ РІРІРµР»Рё СЃР»РёС€РєРѕРј Р±РѕР»СЊС€РѕРµ С‡РёСЃР»Рѕ\n");
                     while (c != '\n' && c != EOF) c = fgetc(stream);
                     return;
                 }
