@@ -237,6 +237,7 @@ int check_scanf(void) {
         scanf("%*[^\n]");
         return -1;
     }
+    return 0;
 }
 
 void run_all_tests(void) {

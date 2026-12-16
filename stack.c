@@ -2,8 +2,16 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+static my_stack* top_1 = NULL;
+
 my_stack* stack_push(my_stack* top, int value) {
-    my_stack* last = (my_stack*)malloc(sizeof(my_stack));
+    my_stack* last;
+    if (top_1 != NULL) {
+        last = top_1;
+        top_1 = top_1->next;
+    } else {
+        last = (my_stack*)malloc(sizeof(my_stack));
+    }
     last->data = value;
     last->next = top;
     return last;
@@ -14,8 +22,18 @@ my_stack* stack_pop(my_stack* top) {
         return NULL;
     } else {
         my_stack* previous = top->next;
-        free(top);
+        top->next = top_1;
+        top_1 = top;
         return previous;
+    }
+}
+
+void stack_clear_pool(void) {
+    my_stack* previous;
+    while (top_1 != NULL) {
+        previous = top_1;
+        top_1 = top_1->next;
+        free(previous);
     }
 }
 
@@ -50,10 +68,10 @@ void stack_reverse(my_stack** top) {
         return;
     }
 
-    my_stack* top_1 = NULL;
+    my_stack* temp = NULL;
     while (!stack_is_empty(*top)) {
-        top_1 = stack_push(top_1, stack_top(*top));
+        temp = stack_push(temp, stack_top(*top));
         *top = stack_pop(*top);
     }
-    *top = top_1;
+    *top = temp;
 }

@@ -54,9 +54,11 @@ int main(int argc, char *argv[]) {
                     system("py plot_results.py");
                     break;
                 case 0:
+                    stack_clear_pool();
                     printf("Пока-пока");
                     b = 0;
                     break;
+
                 default:
                     fprintf(stderr, "Неправильный ввод, попробуйте снова\n\n");
                     break;

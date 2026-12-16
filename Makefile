@@ -1,3 +1,5 @@
+CFLAGS = -O3
+
 laba_3: main.o stack.o sort.o other_func.o
 	gcc main.o stack.o sort.o other_func.o -o laba_3
 
